@@ -1,11 +1,12 @@
 import { opportunities } from "../data/opportunities.js";
 import { plan } from "./filter.js";
+import { drawPath } from "./path.js";
 
 const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
   "August", "September", "October", "November", "December"];
 const TYPE = { olympiad: "Olympiad", contest: "Contest", hackathon: "Hackathon",
   program: "Programme", scholarship: "Scholarship" };
-const FORMAT = { online: "Online", offline: "In person", mixed: "Online or in person" };
+const FORMAT = { online: "online", offline: "in person", mixed: "online or in person" };
 
 const form = document.getElementById("prefs");
 const lang = "en";
@@ -25,18 +26,30 @@ function el(tag, attrs = {}, ...kids) {
   return n;
 }
 
-function card(item) {
-  const steps = el("ol", { class: "steps" },
-    ...item.steps[lang].map((s) => el("li", {}, s)));
-  const more = el("details", {},
-    el("summary", {}, "How to start"), steps);
-  return el("li", { class: `card t-${item.type}` },
-    el("p", { class: "meta" }, `${TYPE[item.type]}, ${FORMAT[item.format].toLowerCase()}`),
-    el("h3", {}, item.name[lang]),
-    el("p", {}, item.what[lang]),
-    el("p", { class: "when" }, item.when[lang]),
-    more,
-    el("a", { class: "go", href: item.url, target: "_blank", rel: "noopener" }, "Official page"));
+// One row per opportunity: name and type up front, the rest opens on demand.
+function row(item) {
+  const steps = el("ol", { class: "steps" }, ...item.steps[lang].map((s) => el("li", {}, s)));
+  return el("li", { class: `item t-${item.type}` },
+    el("details", {},
+      el("summary", {},
+        el("span", { class: "dot", "aria-hidden": "true" }),
+        el("span", { class: "iname" }, item.name[lang]),
+        el("span", { class: "itype" }, `${TYPE[item.type]}, ${FORMAT[item.format]}`)),
+      el("div", { class: "body" },
+        el("p", {}, item.what[lang]),
+        el("p", { class: "when" }, item.when[lang]),
+        el("h4", {}, "How to start"),
+        steps,
+        el("a", { class: "go", href: item.url, target: "_blank", rel: "noopener" }, "Official page"))));
+}
+
+function jump(month) {
+  const target = document.getElementById(`m-${month}`);
+  if (!target) return;
+  target.scrollIntoView({ behavior: "smooth", block: "start" });
+  target.classList.remove("flash");
+  void target.offsetWidth;
+  target.classList.add("flash");
 }
 
 function render() {
@@ -46,16 +59,17 @@ function render() {
   document.getElementById("count").textContent =
     p.count === 0
       ? "Nothing fits these choices yet. Try “everything” or another grade."
-      : `${p.count} things fit you.`;
+      : `${p.count} things fit you. Tap a stone to jump to that month.`;
 
-  const list = document.getElementById("months");
-  list.replaceChildren(...p.months
+  drawPath(document.getElementById("path"), p.months, jump);
+
+  document.getElementById("months").replaceChildren(...p.months
     .filter((m) => m.items.length)
-    .map((m) => el("li", { class: "month" },
+    .map((m) => el("li", { class: "month", id: `m-${m.month}` },
       el("h3", { class: "mname" }, MONTHS[m.month - 1]),
-      el("ul", { class: "cards" }, ...m.items.map(card)))));
+      el("ul", { class: "items" }, ...m.items.map(row)))));
 
-  document.getElementById("anytime").replaceChildren(...p.anytime.map(card));
+  document.getElementById("anytime").replaceChildren(...p.anytime.map(row));
 }
 
 form.addEventListener("change", render);

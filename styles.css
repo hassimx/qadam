@@ -63,24 +63,52 @@ h2 { font: 500 1.5rem/1.2 var(--display); margin: 72px 0 20px; }
 
 .count { color: var(--soft); }
 
-.months { list-style: none; padding: 0; margin: 0; }
-.month { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 20px 0; border-top: 1px solid var(--line); }
-.mname { font: 500 1.1rem var(--display); margin: 6px 0; }
+/* The path */
+.path { display: block; width: 100%; height: auto; margin: 36px 0 8px; overflow: visible; }
+.trail { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linecap: round; opacity: 0.35; }
+.stone circle { transition: r 300ms ease; }
+.stone.has { cursor: pointer; }
+.stone.has:hover circle, .stone.has:focus-visible circle { stroke: var(--ink); stroke-width: 3; }
+.stone:focus { outline: none; }
+.num { fill: #fff; font: 700 15px var(--display); pointer-events: none; }
+.mlabel { fill: var(--soft); font: 500 14px var(--text); }
+.here { fill: var(--rose); font: 700 13px var(--display); }
 
-.cards { list-style: none; padding: 0; margin: 0; display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); }
-.card { background: #fff; border-radius: 14px; padding: 18px 20px; border-left: 6px solid var(--lapis); }
-.card.t-hackathon { border-left-color: var(--apricot); }
-.card.t-contest { border-left-color: var(--sage); }
-.card.t-scholarship, .card.t-program { border-left-color: var(--rose); }
-.card h3 { font: 600 1.15rem/1.3 var(--text); margin: 4px 0 8px; }
-.card p { margin: 0 0 8px; }
-.meta, .when { color: var(--soft); font-size: 0.95rem; }
+/* Month by month */
+.months { list-style: none; padding: 0; margin: 0; }
+.month { display: grid; grid-template-columns: 180px 1fr; gap: 24px; padding: 18px 0; border-top: 1px solid var(--line); scroll-margin-top: 16px; }
+.month.flash { animation: flash 1.2s ease; }
+@keyframes flash { from { background: #fff3df; } to { background: transparent; } }
+.mname { font: 500 1.1rem var(--display); margin: 10px 0; }
+
+.items { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.item details { background: #fff; border-radius: 12px; }
+.item summary {
+  list-style: none; cursor: pointer; display: flex; align-items: baseline; flex-wrap: wrap;
+  gap: 4px 12px; padding: 14px 18px;
+}
+.item summary::-webkit-details-marker { display: none; }
+.item summary:focus-visible { outline: 3px solid var(--apricot); outline-offset: 2px; border-radius: 12px; }
+.dot { width: 10px; height: 10px; border-radius: 50%; background: var(--lapis); flex: none; align-self: center; }
+.t-hackathon .dot { background: var(--apricot); }
+.t-contest .dot { background: var(--sage); }
+.t-program .dot, .t-scholarship .dot { background: var(--rose); }
+.iname { font-weight: 600; }
+.itype { color: var(--soft); font-size: 0.95rem; }
+.item .body { padding: 0 18px 16px 40px; max-width: 70ch; }
+.item .body p { margin: 0 0 8px; }
+.item h4 { font: 600 1rem var(--text); margin: 14px 0 6px; }
+.steps { margin: 0 0 12px; padding-left: 1.2em; }
+.when { color: var(--soft); font-size: 0.95rem; }
 .go { color: var(--lapis); font-weight: 600; }
-details { margin: 8px 0 12px; }
-summary { cursor: pointer; font-weight: 500; }
 
 .foot { color: var(--soft); padding-top: 48px; padding-bottom: 48px; }
 
 @media (max-width: 700px) {
   .month { grid-template-columns: 1fr; gap: 8px; }
+  .item .body { padding-left: 18px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .month.flash { animation: none; }
 }
