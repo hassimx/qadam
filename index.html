@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Qadam — your next step in STEM</title>
+  <meta name="description" content="Olympiads, hackathons and programmes for school girls in Central Asia, sorted by what fits you and when it happens.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="top">
+    <a class="logo" href="./">qadam</a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <h1>Find your next step in STEM</h1>
+      <form class="sentence" id="prefs">
+        <span>I'm in</span>
+        <label class="pill"><span class="sr">Grade</span>
+          <select name="grade">
+            <option value="7">7th</option><option value="8">8th</option>
+            <option value="9">9th</option><option value="10" selected>10th</option>
+            <option value="11">11th</option><option value="12">12th</option>
+          </select>
+        </label>
+        <span>grade in</span>
+        <label class="pill"><span class="sr">Country</span>
+          <select name="country">
+            <option value="kz" selected>Kazakhstan</option>
+            <option value="uz">Uzbekistan</option>
+            <option value="kg">Kyrgyzstan</option>
+            <option value="tj">Tajikistan</option>
+            <option value="tm">Turkmenistan</option>
+            <option value="other">another country</option>
+          </select>
+        </label>
+        <span>and I like</span>
+        <label class="pill"><span class="sr">Interest</span>
+          <select name="field">
+            <option value="any" selected>everything</option>
+            <option value="code">coding</option>
+            <option value="ai">AI and data</option>
+            <option value="math">maths</option>
+            <option value="build">building apps</option>
+          </select>
+        </label>
+      </form>
+      <p class="count" id="count" aria-live="polite"></p>
+    </section>
+
+    <section class="plan" aria-labelledby="plan-h">
+      <h2 id="plan-h">Your year, month by month</h2>
+      <ol class="months" id="months"></ol>
+    </section>
+
+    <section class="anytime" aria-labelledby="any-h">
+      <h2 id="any-h">Open any week</h2>
+      <ul class="cards" id="anytime"></ul>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Dates move a little every year. Always check the official page before you plan around a deadline.</p>
+  </footer>
+
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>
