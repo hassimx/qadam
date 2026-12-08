@@ -13,13 +13,14 @@
 <body>
   <header class="top">
     <a class="logo" href="./">qadam</a>
+    <button class="lang" id="lang" type="button" lang="ru">Русский</button>
   </header>
 
   <main>
     <section class="hero">
-      <h1>Find your next step in STEM</h1>
+      <h1 data-t="title">Find your next step in STEM</h1>
       <form class="sentence" id="prefs">
-        <span>I'm in</span>
+        <span data-t="im">I'm in</span>
         <label class="pill"><span class="sr">Grade</span>
           <select name="grade">
             <option value="7">7th</option><option value="8">8th</option>
@@ -27,7 +28,7 @@
             <option value="11">11th</option><option value="12">12th</option>
           </select>
         </label>
-        <span>grade in</span>
+        <span data-t="grade">grade in</span>
         <label class="pill"><span class="sr">Country</span>
           <select name="country">
             <option value="kz" selected>Kazakhstan</option>
@@ -38,7 +39,7 @@
             <option value="other">another country</option>
           </select>
         </label>
-        <span>and I like</span>
+        <span data-t="like">and I like</span>
         <label class="pill"><span class="sr">Interest</span>
           <select name="field">
             <option value="any" selected>everything</option>
@@ -56,18 +57,18 @@
     </section>
 
     <section class="plan" aria-labelledby="plan-h">
-      <h2 id="plan-h">Your year, month by month</h2>
+      <h2 id="plan-h" data-t="planH">Your year, month by month</h2>
       <ol class="months" id="months"></ol>
     </section>
 
     <section class="anytime" aria-labelledby="any-h">
-      <h2 id="any-h">Open any week</h2>
+      <h2 id="any-h" data-t="anyH">Open any week</h2>
       <ul class="items" id="anytime"></ul>
     </section>
   </main>
 
   <footer class="foot">
-    <p>Dates move a little every year. Always check the official page before you plan around a deadline.</p>
+    <p data-t="foot">Dates move a little every year. Always check the official page before you plan around a deadline.</p>
   </footer>
 
   <script type="module" src="src/app.js"></script>

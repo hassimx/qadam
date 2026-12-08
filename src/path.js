@@ -2,7 +2,6 @@
 // A stone grows with the number of things happening that month.
 
 const NS = "http://www.w3.org/2000/svg";
-const SHORT = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 const COLOR = {
   olympiad: "var(--lapis)",
   contest: "var(--sage)",
@@ -58,7 +57,8 @@ function smooth(pts) {
   return d;
 }
 
-export function drawPath(svg, months, onPick) {
+export function drawPath(svg, months, onPick, words) {
+  const SHORT = words.short;
   const width = 1000;
   const height = 220;
   svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
@@ -95,7 +95,7 @@ export function drawPath(svg, months, onPick) {
     g.append(label);
     if (i === 0) {
       const here = node("text", { class: "here", "text-anchor": "middle", y: -r - 12 });
-      here.textContent = "now";
+      here.textContent = words.now;
       g.append(here);
     }
     if (count) {

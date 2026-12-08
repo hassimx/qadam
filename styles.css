@@ -120,3 +120,16 @@ h2 { font: 500 1.5rem/1.2 var(--display); margin: 72px 0 20px; }
 @media (prefers-reduced-motion: reduce) {
   .month.flash { animation: none; }
 }
+
+.top { display: flex; justify-content: space-between; align-items: center; }
+.lang {
+  font: 500 0.95rem var(--text);
+  color: var(--ink);
+  background: transparent;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  padding: 6px 14px;
+  cursor: pointer;
+}
+.lang:hover { background: var(--ink); color: var(--paper); }
+.lang:focus-visible { outline: 3px solid var(--apricot); outline-offset: 2px; }

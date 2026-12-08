@@ -1,15 +1,11 @@
 import { opportunities } from "../data/opportunities.js";
 import { plan } from "./filter.js";
 import { drawPath } from "./path.js";
-
-const MONTHS = ["January", "February", "March", "April", "May", "June", "July",
-  "August", "September", "October", "November", "December"];
-const TYPE = { olympiad: "Olympiad", contest: "Contest", hackathon: "Hackathon",
-  program: "Programme", scholarship: "Scholarship" };
-const FORMAT = { online: "online", offline: "in person", mixed: "online or in person" };
+import { T, pickLang, saveLang } from "./i18n.js";
 
 const form = document.getElementById("prefs");
-const lang = "en";
+const langBtn = document.getElementById("lang");
+let lang = pickLang();
 
 function readPrefs() {
   const d = new FormData(form);
@@ -28,19 +24,20 @@ function el(tag, attrs = {}, ...kids) {
 
 // One row per opportunity: name and type up front, the rest opens on demand.
 function row(item) {
+  const t = T[lang];
   const steps = el("ol", { class: "steps" }, ...item.steps[lang].map((s) => el("li", {}, s)));
   return el("li", { class: `item t-${item.type}` },
     el("details", {},
       el("summary", {},
         el("span", { class: "dot", "aria-hidden": "true" }),
         el("span", { class: "iname" }, item.name[lang]),
-        el("span", { class: "itype" }, `${TYPE[item.type]}, ${FORMAT[item.format]}`)),
+        el("span", { class: "itype" }, `${t.type[item.type]}, ${t.format[item.format]}`)),
       el("div", { class: "body" },
         el("p", {}, item.what[lang]),
         el("p", { class: "when" }, item.when[lang]),
-        el("h4", {}, "How to start"),
+        el("h4", {}, t.start),
         steps,
-        el("a", { class: "go", href: item.url, target: "_blank", rel: "noopener" }, "Official page"))));
+        el("a", { class: "go", href: item.url, target: "_blank", rel: "noopener" }, t.official))));
 }
 
 function jump(month) {
@@ -52,21 +49,32 @@ function jump(month) {
   target.classList.add("flash");
 }
 
+// Static text and the option labels of the three pickers.
+function translate() {
+  const t = T[lang];
+  document.documentElement.lang = lang;
+  for (const n of document.querySelectorAll("[data-t]")) n.textContent = t[n.dataset.t];
+  for (const o of form.grade.options) o.text = t.grades[o.value];
+  for (const o of form.country.options) o.text = t.countries[o.value];
+  for (const o of form.field.options) o.text = t.fields[o.value];
+  document.getElementById("path").setAttribute("aria-label", t.path);
+  langBtn.textContent = t.switchTo;
+  langBtn.lang = lang === "en" ? "ru" : "en";
+}
+
 function render() {
+  const t = T[lang];
   const from = new Date().getMonth() + 1;
   const p = plan(opportunities, readPrefs(), from);
 
-  document.getElementById("count").textContent =
-    p.count === 0
-      ? "Nothing fits these choices yet. Try “everything” or another grade."
-      : `${p.count} things fit you. Tap a stone to jump to that month.`;
+  document.getElementById("count").textContent = p.count === 0 ? t.none : t.count(p.count);
 
-  drawPath(document.getElementById("path"), p.months, jump);
+  drawPath(document.getElementById("path"), p.months, jump, { short: t.short, now: t.now });
 
   document.getElementById("months").replaceChildren(...p.months
     .filter((m) => m.items.length)
     .map((m) => el("li", { class: "month", id: `m-${m.month}` },
-      el("h3", { class: "mname" }, MONTHS[m.month - 1]),
+      el("h3", { class: "mname" }, t.months[m.month - 1]),
       el("ul", { class: "items" }, ...m.items.map(row)))));
 
   document.getElementById("anytime").replaceChildren(...p.anytime.map(row));
@@ -84,7 +92,16 @@ function fit() {
   }
 }
 
+langBtn.addEventListener("click", () => {
+  lang = lang === "en" ? "ru" : "en";
+  saveLang(lang);
+  translate();
+  fit();
+  render();
+});
+
 form.addEventListener("change", () => { fit(); render(); });
 document.fonts.ready.then(fit);
+translate();
 fit();
 render();
