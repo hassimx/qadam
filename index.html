@@ -58,6 +58,12 @@
 
     <section class="plan" aria-labelledby="plan-h">
       <h2 id="plan-h" data-t="planH">Your year, month by month</h2>
+      <div class="actions">
+        <button type="button" class="btn primary" id="remind-all" data-t="remindAll">Add my year to a calendar</button>
+        <button type="button" class="btn" id="share" data-t="share">Copy a link to this plan</button>
+        <span class="toast" id="toast" role="status"></span>
+      </div>
+      <p class="note" data-t="planNote">Reminders open in Google Calendar, Apple Calendar or Outlook.</p>
       <ol class="months" id="months"></ol>
     </section>
 

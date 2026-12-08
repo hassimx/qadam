@@ -20,7 +20,15 @@ export const T = {
     start: "How to start",
     official: "Official page",
     switchTo: "Русский",
-    path: "The next twelve months"
+    path: "The next twelve months",
+    remind: "Add a reminder",
+    remindAll: "Add my year to a calendar",
+    mark: "I'm doing this",
+    marked: "Doing this",
+    share: "Copy a link to this plan",
+    copied: "Link copied",
+    calTitle: "Qadam: my STEM year",
+    planNote: "Reminders open in Google Calendar, Apple Calendar or Outlook."
   },
   ru: {
     title: "Найди свой следующий шаг в STEM",
@@ -41,7 +49,15 @@ export const T = {
     start: "С чего начать",
     official: "Официальная страница",
     switchTo: "English",
-    path: "Ближайшие двенадцать месяцев"
+    path: "Ближайшие двенадцать месяцев",
+    remind: "Добавить напоминание",
+    remindAll: "Добавить мой год в календарь",
+    mark: "Я участвую",
+    marked: "Участвую",
+    share: "Скопировать ссылку на этот план",
+    copied: "Ссылка скопирована",
+    calTitle: "Qadam: мой год в STEM",
+    planNote: "Напоминания открываются в Google Календаре, Apple Календаре и Outlook."
   }
 };
 
