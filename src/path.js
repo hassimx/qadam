@@ -27,6 +27,26 @@ function points(width, height, n) {
   }));
 }
 
+// A thin ring split into one arc per item, so a month with an olympiad and a
+// hackathon shows both colours instead of only the first.
+function ring(g, radius, colors) {
+  const c = 2 * Math.PI * radius;
+  const seg = c / colors.length;
+  const gap = Math.min(4, seg * 0.2);
+  colors.forEach((color, k) => {
+    g.append(node("circle", {
+      r: radius,
+      fill: "none",
+      stroke: color,
+      "stroke-width": 4,
+      "stroke-dasharray": `${seg - gap} ${c - seg + gap}`,
+      "stroke-dashoffset": `${-k * seg}`,
+      transform: "rotate(-90)",
+      class: "arc"
+    }));
+  });
+}
+
 function smooth(pts) {
   let d = `M ${pts[0].x} ${pts[0].y}`;
   for (let i = 1; i < pts.length; i++) {
@@ -65,6 +85,7 @@ export function drawPath(svg, months, onPick) {
     const r = count ? 12 + Math.min(count, 4) * 5 : 6;
     const main = count ? COLOR[m.items[0].type] : "var(--line)";
     g.append(node("circle", { r, fill: main }));
+    if (count > 1) ring(g, r + 6, m.items.map((it) => COLOR[it.type]));
     if (count > 1) {
       g.append(node("text", { class: "num", "text-anchor": "middle", dy: "0.35em" }));
       g.lastChild.textContent = String(count);

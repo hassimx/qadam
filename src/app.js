@@ -72,5 +72,19 @@ function render() {
   document.getElementById("anytime").replaceChildren(...p.anytime.map(row));
 }
 
-form.addEventListener("change", render);
+// A select is as wide as its longest option; size each one to the chosen text
+// so the sentence reads like a sentence.
+const measure = document.createElement("canvas").getContext("2d");
+function fit() {
+  for (const s of form.querySelectorAll("select")) {
+    const cs = getComputedStyle(s);
+    measure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
+    const w = measure.measureText(s.options[s.selectedIndex].text).width;
+    s.style.width = `calc(${Math.ceil(w)}px + 2.2em)`;
+  }
+}
+
+form.addEventListener("change", () => { fit(); render(); });
+document.fonts.ready.then(fit);
+fit();
 render();
