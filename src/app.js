@@ -167,7 +167,7 @@ function fit() {
     const cs = getComputedStyle(s);
     measure.font = `${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;
     const w = measure.measureText(s.options[s.selectedIndex].text).width;
-    s.style.width = `calc(${Math.ceil(w)}px + 2.2em)`;
+    s.style.width = `calc(${Math.ceil(w)}px + 2.6em)`;
   }
 }
 
@@ -181,6 +181,8 @@ langBtn.addEventListener("click", () => {
 
 form.addEventListener("change", () => { fit(); render(); });
 document.fonts.ready.then(fit);
+// Cyrillic glyphs load as a separate font file, so measure again once they arrive.
+document.fonts.addEventListener("loadingdone", fit);
 applyUrl();
 translate();
 fit();
